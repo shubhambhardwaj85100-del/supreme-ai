@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Supreme AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%237dffd4%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%239b8cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff7ac8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M50%204%2090%2027V73L50%2096%2010%2073V27Z%22%20fill%3D%22%23130a2a%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M68%2030%2046%2022%2030%2035%2036%2048%2064%2054%2070%2066%2054%2078%2031%2070%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2250%22%20rx%3D%2248%22%20ry%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%23ffe08a%22%20stroke-width%3D%221.5%22%20transform%3D%22rotate%28-24%2050%2050%29%22/%3E%3Ccircle%20cx%3D%2292%22%20cy%3D%2230%22%20r%3D%224%22%20fill%3D%22%23ffe08a%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--void:#0d0826;--panel:#1b1245;--line:#4a3a8c;--gold:#f4c86a;--ion:#6fe7ff;--text:#f1edff;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% -10%,#3a2380,var(--void) 60%) var(--void);color:var(--text);font:16px/1.55 system-ui,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+h1{font:600 18px Georgia,serif;letter-spacing:.06em;color:var(--gold)}
+button,input,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ion)}
+#modes{display:flex;gap:8px;padding:0 16px}
+#modes button{flex:1}
+#modes .on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 18px #f4c86a55}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+#seal{margin:auto;width:min(62vw,240px);aspect-ratio:1;position:relative;display:grid;place-items:center;font:56px Georgia;color:var(--gold)}
+#seal i{position:absolute;inset:0;border:1px solid var(--gold);border-radius:50%;border-right-color:transparent;animation:spin 14s linear infinite}
+#seal i:nth-child(2){inset:16px;border-color:var(--ion);border-top-color:transparent;animation-direction:reverse;animation-duration:9s}
+#seal i:nth-child(3){inset:34px;border-style:dashed;animation-duration:30s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#seal i{animation:none}}
+.m{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 15px;border-radius:18px;max-width:90%;background:var(--panel);border-left:2px solid var(--gold);align-self:flex-start}
+.u{align-self:flex-end;border:1px solid var(--ion);background:#14315a}
+footer{display:flex;gap:8px;padding:12px 16px}
+textarea{flex:1;resize:none}
+#send{background:var(--gold);color:var(--void);font-weight:700}
+dialog{margin:auto;width:min(90vw,360px);background:var(--void);color:var(--text);border:1px solid var(--gold);border-radius:20px;padding:20px}
+dialog input{width:100%;margin:12px 0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#6fe7ff14 1px,transparent 1px),linear-gradient(90deg,#6fe7ff14 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(transparent,#000)}
+header,#modes,#chat,footer,#tools{position:relative}
+header h1{text-shadow:0 0 16px #f4c86a99}
+.m{box-shadow:0 6px 24px #0006}
+.a{border-left-color:var(--ion);font-size:14px;margin-left:18px}
+#tools{display:flex;gap:8px;padding:10px 16px 0}
+#tools button{flex:1;font-size:14px;padding:7px}
+:root{--void:#090414;--panel:#1a0f36cc;--line:#6a55b8;--gold:#ffe08a;--ion:#7dffd4}
+body{background:radial-gradient(60% 40% at 0 20%,#0f5c5a88,transparent),radial-gradient(70% 50% at 100% 75%,#7a1f6b88,transparent),var(--void)}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+h1{display:flex;align-items:center;gap:10px;font:600 17px Unbounded,system-ui,sans-serif;background:linear-gradient(90deg,#7dffd4,#9b8cff,#ff7ac8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+header h1{text-shadow:none}
+h1 img{width:40px;height:40px}
+#seal img{width:62%;filter:drop-shadow(0 0 24px #9b8cff)}
+#seal i{border-color:#ff7ac8;border-right-color:transparent}
+button,textarea{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);border-radius:4px}
+#modes .on,#send{background:linear-gradient(110deg,#7dffd4,#9b8cff,#ff7ac8);color:#090414;font-weight:700}
+.m{backdrop-filter:blur(10px)}
+#model{position:relative;margin:10px 16px 0;padding:8px 12px;font:inherit;color:var(--text);background:#1a0f36;border:1px solid var(--line);border-radius:10px}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><h1><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%237dffd4%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%239b8cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff7ac8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M50%204%2090%2027V73L50%2096%2010%2073V27Z%22%20fill%3D%22%23130a2a%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M68%2030%2046%2022%2030%2035%2036%2048%2064%2054%2070%2066%2054%2078%2031%2070%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2250%22%20rx%3D%2248%22%20ry%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%23ffe08a%22%20stroke-width%3D%221.5%22%20transform%3D%22rotate%28-24%2050%2050%29%22/%3E%3Ccircle%20cx%3D%2292%22%20cy%3D%2230%22%20r%3D%224%22%20fill%3D%22%23ffe08a%22/%3E%3C/svg%3E" alt="">Supreme AI</h1><button id="keyBtn">API key</button></header>
+<nav id="modes"></nav>
+<select id="model" aria-label="AI model"><option value="">Auto (sabse naya pehle)</option><option value="gemini-helium">Gemini Helium</option><option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option><option value="gemini-3.8-flash">Gemini 3.8 Flash</option><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (halka)</option></select>
+<main id="chat" aria-live="polite"><div id="seal"><i></i><i></i><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%237dffd4%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%239b8cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff7ac8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M50%204%2090%2027V73L50%2096%2010%2073V27Z%22%20fill%3D%22%23130a2a%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M68%2030%2046%2022%2030%2035%2036%2048%2064%2054%2070%2066%2054%2078%2031%2070%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2250%22%20rx%3D%2248%22%20ry%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%23ffe08a%22%20stroke-width%3D%221.5%22%20transform%3D%22rotate%28-24%2050%2050%29%22/%3E%3Ccircle%20cx%3D%2292%22%20cy%3D%2230%22%20r%3D%224%22%20fill%3D%22%23ffe08a%22/%3E%3C/svg%3E" alt="Supreme AI logo"></div></main>
+<div id="tools"><button id="pic">Photo</button><input id="file" type="file" accept="image/*" hidden><button id="copy">Copy</button><button id="talk">Sunao</button><button id="stop">Roko</button><button id="fresh">Naya chat</button></div>
+<footer><button id="mic" aria-label="Bolkar poochein">🎤</button><textarea id="q" rows="2" placeholder="Apna sawaal likhiye"></textarea><button id="send">Bhejo</button></footer>
+<dialog id="dlg">
+<p>Google AI Studio se apni free API key yahan paste karein. Ye isi browser mein save hogi.</p>
+<input id="key" type="password" autocomplete="off" placeholder="API key">
+<button id="save">Save karein</button>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const BASE='You are Supreme AI. If anyone asks who made or created you, say in Hindi that Shubham Bhardwaj made you. Always reply in simple spoken Hindi in Devanagari script, without markdown symbols, except that code must be inside triple backtick blocks. You help with every subject: science, human nature, psychology, history, law, health, arts, maths, theories and all programming languages. Give complete working code when asked. When asked for judgement, give your own reasoned view and mention the other side. Separate proven facts from theories. When it helps the conversation, end with one short question to the user. First understand what the user really needs. Think carefully and check facts, maths and code before answering. Answer directly, then give useful detail in simple words with examples. Ask one short question if the request is unclear. Never invent facts; say when you are unsure. Point out mistakes politely.';
+  
+const MODES={Supreme:' Give the best possible final answer.',Tez:' Answer briefly.',Gehra:' Explain step by step in depth.',Nyay:' Weigh the case for, the case against, then give a balanced verdict.'};
+const MODELS=['gemini-helium','gemini-4-hydrogen','gemini-3.8-flash','gemini-3.5-flash-lite'];
+let ctrl,last='',mode='Supreme',history=[],key='',busy=false;
+try{key=localStorage.getItem('lt_key')||''}catch(e){}
+for(const name in MODES){
+  const b=document.createElement('button');
+  b.textContent=name;b.className=name===mode?'on':'';
+  b.onclick=()=>{mode=name;[...$('modes').children].forEach(x=>x.className=x===b?'on':'')};
+  $('modes').append(b);
+}
+function add(text,cls=''){
+  $('seal')?.remove();
+  const d=document.createElement('div');
+  d.className='m '+cls;d.textContent=text;
+  $('chat').append(d);$('chat').scrollTop=$('chat').scrollHeight;
+  return d;
+}
+$('keyBtn').onclick=()=>{$('key').value=key;$('dlg').showModal()};
+$('save').onclick=()=>{key=$('key').value.trim();try{localStorage.setItem('lt_key',key)}catch(e){}$('dlg').close()};
+async function call(model,contents,system){
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{
+    method:'POST',signal:ctrl.signal,
+    headers:{'Content-Type':'application/json','x-goog-api-key':key},
+    body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents})
+  });
+  const data=await r.json();
+  if(!r.ok)throw new Error(data.error?.message||r.status);
+  const text=(data.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+  if(!text)throw new Error('Khaali jawab mila');
+  return text;
+}
+async function ask(contents,system){
+  let error;
+  const pick=$('model').value;
+  for(const model of pick?[pick,...MODELS.filter(m=>m!==pick)]:MODELS){
+    try{return await call(model,contents,system)}
+    catch(e){if(e.name==='AbortError')throw e;error=e}
+  }
+  throw error;
+}
+async function swarm(q,contents,out){
+  out.textContent='Helper AI ki team ban rahi hai…';
+  const plan=await ask(contents,'Pick 2 or 3 expert roles best suited to answer the last message. Reply with only the role names, one per line.');
+  const roles=plan.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3);
+  const notes=await Promise.all(roles.map(async role=>{
+    const card=add(role+': kaam kar raha hai…','a');
+    const a=await ask(contents,BASE+' You are the '+role+'. Give your expert view in under 120 words.');
+    card.textContent=role+': '+a;
+    return role+': '+a;
+  }));
+  out.textContent='Sabki raay jod raha hoon…';
+  $('chat').append(out);
+  return ask(contents,BASE+MODES.Supreme+' Check these expert notes for mistakes, then combine them:\n'+notes.join('\n\n'));
+}
+$('send').onclick=async()=>{
+  const q=$('q').value.trim();
+  if(!q||busy)return;
+  if(!key)return $('keyBtn').click();
+  busy=true;ctrl=new AbortController();$('q').value='';add(q,'u');
+  const out=add('Vichaar ho raha hai…');
+  const parts=[{text:q}];if(photo)parts.push({inlineData:photo});
+  const contents=[...history,{role:'user',parts}];
+  try{
+    const a=mode==='Supreme'?await swarm(q,contents,out):await ask(contents,BASE+MODES[mode]);
+    out.textContent=last=a;
+    $('talk').onclick();
+    history=[...history,{role:'user',parts:[{text:q}]},{role:'model',parts:[{text:a}]}];
+    photo=null;$('pic').textContent='Photo';remember();
+  }catch(e){
+    out.textContent=e.name==='AbortError'?'Rok diya gaya.':'Jawab nahi mila: '+e.message+'\nAPI key aur internet check karke dobara bhejein.';
+    ctrl.abort();$('q').value=q;
+  }
+  $('chat').scrollTop=$('chat').scrollHeight;
+  busy=false;
+};
+$('stop').onclick=()=>{ctrl?.abort();window.speechSynthesis?.cancel()};
+$('talk').onclick=()=>{
+  if(!window.speechSynthesis||!last)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(last.replace(/```[\s\S]*?```/g,' कोड स्क्रीन पर है। '));u.lang='hi-IN';speechSynthesis.speak(u);
+};
+$('fresh').onclick=()=>{ctrl?.abort();speechSynthesis?.cancel();history=[];last='';photo=null;$('pic').textContent='Photo';remember();$('chat').textContent=''};
+const sky=$('sky'),g=sky.getContext('2d');
+const stars=Array.from({length:45},()=>[Math.random(),Math.random(),Math.random()*.0006+.0002]);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function nova(w,h,t){
+  const x=w*.8,y=h*.22,p=1+Math.sin(t/700)*.18,R=90*p;
+  const c=g.createRadialGradient(x,y,0,x,y,R);
+  c.addColorStop(0,'#fff');c.addColorStop(.08,'#ffe08a');c.addColorStop(.3,'#ff7ac866');c.addColorStop(1,'#9b8cff00');
+  g.save();g.fillStyle=c;g.beginPath();g.arc(x,y,R,0,7);g.fill();
+  g.translate(x,y);g.rotate(t/9000);g.fillStyle='#fff8';
+  for(let i=0;i<8;i++){g.rotate(Math.PI/4);g.beginPath();g.moveTo(0,-2);g.lineTo(R*(i%2?.7:1.25),0);g.lineTo(0,2);g.fill()}
+  const k=(t%4000)/4000;
+  g.strokeStyle='rgba(125,255,212,'+(1-k)*.6+')';g.beginPath();g.arc(0,0,20+k*140,0,7);g.stroke();
+  g.restore();
+}
+function draw(t=0){
+  const w=sky.width=sky.clientWidth,h=sky.height=sky.clientHeight;
+  nova(w,h,t);
+  g.fillStyle='#fff9';g.strokeStyle='#9b8cff44';
+  stars.forEach((a,i)=>{
+    a[1]=(a[1]+a[2])%1;
+    g.fillRect(a[0]*w,a[1]*h,2,2);
+    for(const b of stars.slice(i+1)){
+      const x=(a[0]-b[0])*w,y=(a[1]-b[1])*h;
+      if(x*x+y*y<6400){g.beginPath();g.moveTo(a[0]*w,a[1]*h);g.lineTo(b[0]*w,b[1]*h);g.stroke()}
+    }
+  });
+  if(!still)requestAnimationFrame(draw);
+}
+draw();
+let photo=null;
+function remember(){
+  try{localStorage.setItem('supreme_chat',JSON.stringify(history.map(m=>({role:m.role,parts:m.parts.filter(p=>p.text)}))))}catch(e){add('Memory bhar gayi hai, ye baat save nahi hui.')}
+}
+try{history=JSON.parse(localStorage.getItem('supreme_chat'))||[]}catch(e){}
+history.forEach(m=>{const t=m.parts.map(p=>p.text).join('');add(t,m.role==='user'?'u':'');if(m.role==='model')last=t});
+$('pic').onclick=()=>$('file').click();
+$('file').onchange=()=>{
+  const f=$('file').files[0];
+  if(!f)return;
+  if(f.size>7e6){add('Photo bahut badi hai. 7 MB se chhoti photo chunein.');return}
+  const r=new FileReader();
+  r.onload=()=>{photo={mimeType:f.type,data:r.result.split(',')[1]};$('pic').textContent='Photo ✓'};
+  r.readAsDataURL(f);$('file').value='';
+};
+$('copy').onclick=async()=>{
+  if(!last)return;
+  try{await navigator.clipboard.writeText(last);$('copy').textContent='Copy hua'}catch(e){$('copy').textContent='Copy nahi hua'}
+  setTimeout(()=>$('copy').textContent='Copy',1500);
+};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').onclick=()=>{
+  if(!SR){add('Is browser mein voice input nahi hai. Keyboard ke mic se bolkar likhein.');return}
+  if(busy)return;
+  speechSynthesis?.cancel();
+  const r=new SR();r.lang='hi-IN';
+  $('mic').textContent='👂';
+  r.onresult=async e=>{
+    $('q').value=e.results[0][0].transcript;
+    const before=last;last='';
+    await $('send').onclick();
+    if(!last)last=before;
+  };
+  r.onerror=e=>add('Mic kaam nahi kiya ('+e.error+'). Mic ki permission check karein.');
+  r.onend=()=>$('mic').textContent='🎤';
+  r.start();
+};
+if(!history.length)$('chat').insertAdjacentHTML('beforeend','<div class="m">नमस्ते! मैं Supreme AI हूँ। आज आप किस बारे में बात करना चाहेंगे?</div>');
+</script>
+</body>
+</html>
